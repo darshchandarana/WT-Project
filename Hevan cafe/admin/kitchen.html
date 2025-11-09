@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Display (Staff View)</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: #343a40;
+      color: white;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+
+    .order-details {
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+
+    .order-items i {
+      color: #ff9800;
+      margin-right: 6px;
+    }
+
+    .btn-ready {
+      background-color: #28a745;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+
+    .btn-cancel {
+      background-color: #dc3545;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+
+    .btn-ready:hover {
+      background-color: #218838;
+    }
+
+    .btn-cancel:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg px-4">
+    <a class="navbar-brand text-white d-flex align-items-center" href="#">
+      <img src="../logo.svg" alt="Logo" style="width: 100px;height: 50px;">
+      <span>Kitchen Display</span>
+    </a>
+    <div class="ms-auto text-white fw-semibold">
+      👨‍🍳 Kitchen Staff
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <div class="container mt-4">
+    <div class="row g-4">
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 101</strong> - Table #3</p>
+            <p class="order-items mb-3">
+              🍔 Burger x2 &nbsp;&nbsp; 🥤 Juice x1
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 102</strong> - Table #6</p>
+            <p class="order-items mb-3">
+              🍔 Burger x2 &nbsp;&nbsp; 🥤 Juice x1
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 103</strong> - Table #12</p>
+            <p class="order-items mb-3">
+              🍔 Burger x2 &nbsp;&nbsp; 🥤 Juice x1
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 104</strong> - Table #10</p>
+            <p class="order-items mb-3">
+              🍔 Burger x2 &nbsp;&nbsp; 🥤 Juice x1
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <br>
+    <div class="row g-4">
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 105</strong> - Table #2</p>
+            <p class="order-items mb-3">
+              🍔 Burger x6 &nbsp;&nbsp; 🥤 Juice x6
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 106</strong> - Table #4</p>
+            <p class="order-items mb-3">
+              🍔 Pizza x2 &nbsp;&nbsp; 🥤 Juice x1
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 107</strong> - Table #8</p>
+            <p class="order-items mb-3">
+              🍔 Burger x2 &nbsp;&nbsp; 🥤 Juice x4
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Card -->
+      <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card">
+          <div class="card-header text-center">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Order in Queue
+          </div>
+          <div class="card-body text-center">
+            <p class="order-details mb-1"><strong>#Order 108</strong> - Table #9</p>
+            <p class="order-items mb-3">
+              🍔 Burger x5 &nbsp;&nbsp; 🥤 Cola cola x5
+            </p>
+            <button class="btn btn-ready btn-sm me-2"><i class="fa-solid fa-check"></i> Ready</button>
+            <button class="btn btn-cancel btn-sm"><i class="fa-solid fa-trash"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const readyBtns = Array.from(document.querySelectorAll('.btn-ready'));
+      const cancelBtns = Array.from(document.querySelectorAll('.btn-cancel'));
+
+      // Validation helpers
+      function isValidOrderId(id) {
+        return typeof id === 'string' && /^\d{1,6}$/.test(id);
+      }
+
+      function isValidTableNumber(num) {
+        return typeof num === 'string' && /^\d{1,3}$/.test(num);
+      }
+
+      function isValidOrderItems(text) {
+        if (typeof text !== 'string') return false;
+        // At least one item with quantity
+        return /^[^x]*x\d+/.test(text.trim());
+      }
+
+      function validateOrderCard(card) {
+        if (!card || !(card instanceof HTMLElement)) return false;
+
+        const details = card.querySelector('.order-details');
+        const items = card.querySelector('.order-items');
+        
+        if (!details || !items) return false;
+
+        const orderMatch = details.textContent.match(/#Order\s*(\d+)/);
+        const tableMatch = details.textContent.match(/Table\s*#(\d+)/);
+        
+        if (!orderMatch || !isValidOrderId(orderMatch[1])) {
+          console.error('Invalid order ID format');
+          return false;
+        }
+        
+        if (!tableMatch || !isValidTableNumber(tableMatch[1])) {
+          console.error('Invalid table number format');
+          return false;
+        }
+        
+        if (!isValidOrderItems(items.textContent)) {
+          console.error('Invalid order items format');
+          return false;
+        }
+
+        return true;
+      }
+
+      function markInvalidOrder(card) {
+        card.style.opacity = '0.7';
+        card.style.backgroundColor = '#fff5f5';
+        const warning = document.createElement('div');
+        warning.className = 'alert alert-danger mt-2 mb-0';
+        warning.textContent = 'Invalid order data format';
+        card.querySelector('.card-body')?.appendChild(warning);
+      }
+
+      // Validate all order cards on load
+      document.querySelectorAll('.card').forEach(card => {
+        if (!validateOrderCard(card)) {
+          markInvalidOrder(card);
+        }
+      });
+
+      readyBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.card');
+          if (!card) {
+            console.warn('Ready button has no parent card');
+            return;
+          }
+
+          if (!validateOrderCard(card)) {
+            alert('Cannot mark invalid order as ready');
+            return;
+          }
+
+          // Prevent double-marking
+          if (card.dataset.state === 'ready') {
+            alert('This order is already marked ready');
+            return;
+          }
+
+          // Get order details safely
+          const details = card.querySelector('.order-details');
+          const orderMatch = details?.textContent.match(/#Order\s*(\d+)/);
+          const orderId = orderMatch?.[1];
+
+          if (!orderId) {
+            alert('Cannot find valid order ID');
+            return;
+          }
+
+          // Mark as ready with visual feedback
+          card.dataset.state = 'ready';
+          btn.disabled = true;
+          btn.setAttribute('aria-disabled', 'true');
+          card.classList.add('border-success');
+
+          const header = card.querySelector('.card-header');
+          if (header) {
+            header.innerHTML = '<i class="fa-solid fa-check-circle me-2"></i> Order Ready';
+          }
+
+          // Add accessibility status
+          const status = document.createElement('div');
+          status.className = 'order-status mt-2';
+          status.setAttribute('role', 'status');
+          status.textContent = `Order #${orderId} is ready`;
+          card.querySelector('.card-body')?.appendChild(status);
+        });
+      });
+
+      cancelBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.card');
+          if (!card) {
+            console.warn('Cancel button has no parent card');
+            return;
+          }
+
+          if (!validateOrderCard(card)) {
+            alert('Cannot cancel invalid order');
+            return;
+          }
+
+          const details = card.querySelector('.order-details');
+          const orderMatch = details?.textContent.match(/#Order\s*(\d+)/);
+          const orderId = orderMatch?.[1];
+
+          if (!confirm(`Cancel order #${orderId || ''}? This cannot be undone.`)) {
+            return;
+          }
+
+          // Animate and remove
+          try {
+            card.style.transition = 'all 0.25s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => card.remove(), 260);
+          } catch (e) {
+            console.error('Animation failed:', e);
+            card.remove();
+          }
+        });
+      });
+
+      // Expose validation for testing
+      window.__validateKitchenOrder = validateOrderCard;
+    });
+  </script>
+</body>
+</html>

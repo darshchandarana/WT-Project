@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Menu Editor (Staff Use)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #fffaf5;
+      font-family: "Poppins", sans-serif;
+      padding: 30px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .admin-header img {
+      height: 45px;
+    }
+
+    .menu-box {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      padding: 25px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .menu-title {
+      color: #ff6600;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-item {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed #ddd;
+      padding-bottom: 8px;
+    }
+
+    .menu-item span {
+      font-weight: 500;
+    }
+
+    .btn-link {
+      color: #007bff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    .add-item {
+      color: #6a0dad;
+      cursor: pointer;
+      font-weight: 500;
+      margin-top: 15px;
+      display: block;
+    }
+
+    .add-item:hover {
+      text-decoration: underline;
+    }
+    
+    .navbar {
+      background-color: #343a40;
+      color: white;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg px-4">
+    <a class="navbar-brand text-white d-flex align-items-center" href="#">
+      <img src="../logo.svg" alt="Logo" style="width: 100px;height: 50px;">
+      <span>Kitchen Display</span>
+    </a>
+    <div class="ms-auto text-white fw-semibold">
+      👨‍🍳 Kitchen Staff
+    </div>
+  </nav>
+ <br><br>
+<div class="menu-box">
+  <h5 class="menu-title">⚙️ Edit Menu Items</h5>
+  <div id="menuList"></div>
+  <button class="btn btn-primary mt-3" onclick="addNewItem()">➕ Add New Item</button>
+</div>
+
+
+  <script>
+    // Initial menu items
+    let menuItems = [
+      { name: "🍔 Burger", price: 120 },
+      { name: "🍹 Lemonade", price: 30 }
+    ];
+
+    const menuList = document.getElementById("menuList");
+
+    // Function to display all menu items
+    function renderMenu() {
+      menuList.innerHTML = "";
+      menuItems.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "menu-item";
+        div.innerHTML = `
+          <span>${item.name} - ₹${item.price}</span>
+          <div>
+            <a class="btn-link" onclick="editItem(${index})">[Edit]</a>
+            <a class="btn-link text-danger" onclick="deleteItem(${index})">[Delete]</a>
+          </div>
+        `;
+        menuList.appendChild(div);
+      });
+    }
+
+    // Validation helpers
+    function isValidName(name) {
+      if (typeof name !== "string") return false;
+      const trimmed = name.trim();
+      return trimmed.length > 0 && trimmed.length <= 100;
+    }
+
+    function isValidPrice(value) {
+      if (value === null) return false;
+      const trimmed = String(value).trim();
+      // allow positive integers only
+      return /^\d+$/.test(trimmed) && parseInt(trimmed, 10) > 0;
+    }
+
+    function promptForName(defaultValue = "") {
+      while (true) {
+        const input = prompt("Enter item name:", defaultValue);
+        if (input === null) return null; // user cancelled
+        if (isValidName(input)) return input.trim();
+        alert("Invalid name. Please enter a non-empty name (max 100 chars).");
+      }
+    }
+
+    function promptForPrice(defaultValue = "") {
+      while (true) {
+        const input = prompt("Enter price (positive integer):", defaultValue);
+        if (input === null) return null; // user cancelled
+        if (isValidPrice(input)) return parseInt(input, 10);
+        alert("Invalid price. Please enter a positive integer (e.g. 120).");
+      }
+    }
+
+    // Edit item
+    function editItem(index) {
+      const newName = promptForName(menuItems[index].name);
+      if (newName === null) return; // cancelled
+      const newPrice = promptForPrice(menuItems[index].price);
+      if (newPrice === null) return; // cancelled
+      menuItems[index].name = newName;
+      menuItems[index].price = newPrice;
+      renderMenu();
+    }
+
+    // Delete item
+    function deleteItem(index) {
+      if (confirm("Are you sure you want to delete this item?")) {
+        menuItems.splice(index, 1);
+        renderMenu();
+      }
+    }
+
+    // Add new item
+    function addNewItem() {
+      const name = promptForName();
+      if (name === null) return; // cancelled
+      const price = promptForPrice();
+      if (price === null) return; // cancelled
+      menuItems.push({ name, price });
+      renderMenu();
+    }
+
+    // Initial render
+    renderMenu();
+  </script>
+
+</body>
+</html>

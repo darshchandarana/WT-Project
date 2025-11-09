@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Success</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fafafa;
+      color: #333;
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff3e0;
+      padding: 10px 20px;
+    }
+
+    .top-bar .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-bar .logo img {
+      border-radius: 50%;
+      width: 100px;
+    }
+
+    /* Table Badge */
+    .table {
+      background: #ff7043;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: #ffe0b2;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      font-weight: 500;
+      color: #333;
+    }
+
+    nav a:hover {
+      background: #ffcc80;
+    }
+
+    /* Success Section */
+    .success-box {
+      margin: 40px auto;
+      max-width: 500px;
+      text-align: center;
+      padding: 30px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .success-box h2 {
+      color: #2e7d32;
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .order-details {
+      background: #fbe9e7;
+      border: 1px solid #ffccbc;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .order-details p {
+      margin: 5px 0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .actions a {
+      text-decoration: none;
+      background: #ff7043;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .actions a:hover {
+      background: #ff5722;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="logo">
+      <img src="../logo.svg" alt="logo" width="50px">
+      <h3>Heaven Cafe</h3>
+    </div>
+    <div class="table">Table ID: #12</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#">🏠 Home</a>
+    <a href="#">🥗 Meals</a>
+    <a href="#">🍕 Combos</a>
+    <a href="#">🥤 Drinks</a>
+    <a href="#">🍰 Desserts</a>
+  </nav>
+
+  <!-- Success Section -->
+  <div class="success-box">
+    <h2>✅ Order Placed Successfully!</h2>
+    <div class="order-details">
+      <p><strong>Order ID:</strong> #20250731</p>
+      <p><strong>Estimated Time:</strong> 15-20 mins</p>
+    </div>
+    <div class="actions">
+      <a href="#">📊 View Status</a>
+      <a href="#">🏠 Back to Menu</a>
+    </div>
+  </div>
+
+</body>
+</html>
